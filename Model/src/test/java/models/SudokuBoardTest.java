@@ -258,4 +258,12 @@ public class SudokuBoardTest {
         assertFalse(sudokuBoard.equals(clonedBoard));
         assertNotEquals(sudokuBoard.hashCode(), clonedBoard.hashCode());
     }
+    @Test
+    void testCheckEndGame_IncompleteBoard() throws FillingBoardSudokuException {
+        SudokuBoard newsudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+        newsudokuBoard.solveGame();
+        newsudokuBoard.setField(0, 0, 0);
+        assertTrue(newsudokuBoard.isValidSudoku());
+        assertFalse(newsudokuBoard.checkEndGame());
+    }
 }
